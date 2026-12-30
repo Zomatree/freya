@@ -836,6 +836,14 @@ impl TextStyleState {
 
         self.color
             .apply_to_text_style(&mut text_style, fill_area, self, scale_factor);
+
+        self.text_background.apply_to_text_background(
+            &mut text_style,
+            fill_area,
+            self,
+            scale_factor,
+        );
+
         text_style.set_font_size(text_scale.physical_font_size(self.font_size));
         text_style.set_font_families(&font_families);
         text_style.set_font_style(FontStyle::new(
@@ -889,6 +897,14 @@ impl Span<'_> {
         span_style
             .color
             .apply_to_text_style(&mut text_style, fill_area, &span_style, scale_factor);
+
+        span_style.text_background.apply_to_text_background(
+            &mut text_style,
+            fill_area,
+            &span_style,
+            scale_factor,
+        );
+
         text_style.set_font_size(text_scale.physical_font_size(span_style.font_size));
         text_style.set_font_families(&font_families);
         text_style.set_font_style(FontStyle::new(
